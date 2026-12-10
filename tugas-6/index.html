@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analisis Aplikasi GoPay — Tugas 6</title>
+<meta name="description" content="Tugas 4 individu IMK: analisis aplikasi GoPay — identitas aplikasi, pengguna, user persona, analisis singkat, dan tangkapan layar.">
+<meta name="theme-color" content="#F6C6D9">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<symbol id="i-star" viewbox="0 0 64 64"><polygon points="32,4 40,24 62,26 45,40 50,60 32,48 14,60 19,40 2,26 24,24"></polygon></symbol>
+<symbol id="i-person" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="8"></circle><path d="M14 54c2-14 10-18 18-18s16 4 18 18z"></path></g></symbol>
+<symbol id="i-abacus" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect height="44" rx="3" width="52" x="6" y="10"></rect><path d="M6 30h52M18 10v44M32 10v44M46 10v44"></path></g><g fill="currentColor" stroke="none"><circle cx="18" cy="20" r="4"></circle><circle cx="18" cy="38" r="4"></circle><circle cx="18" cy="46" r="4"></circle><circle cx="32" cy="22" r="4"></circle><circle cx="32" cy="40" r="4"></circle><circle cx="46" cy="20" r="4"></circle><circle cx="46" cy="38" r="4"></circle><circle cx="46" cy="46" r="4"></circle></g></symbol>
+<symbol id="i-rods" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect height="52" width="10" x="6" y="6"></rect><rect height="52" width="10" x="19" y="6"></rect><rect height="52" width="10" x="32" y="6"></rect><rect height="52" width="10" x="45" y="6"></rect><path d="M6 22l10-6M6 36l10-6M6 50l10-6M19 22l10-6M19 36l10-6M19 50l10-6M32 22l10-6M32 36l10-6M32 50l10-6M45 22l10-6M45 36l10-6M45 50l10-6"></path></g></symbol>
+<symbol id="i-slide" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect height="14" width="56" x="4" y="16"></rect><rect height="14" width="48" x="8" y="30"></rect><path d="M12 16v6M20 16v6M28 16v6M36 16v6M44 16v6M52 16v6M16 44v-6M24 44v-6M32 44v-6M40 44v-6M48 44v-6"></path></g></symbol>
+<symbol id="i-gear" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="13"></circle><circle cx="32" cy="32" r="4"></circle><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M50.4 13.6l-5.7 5.7M19.3 44.7l-5.7 5.7"></path></g></symbol>
+<symbol id="i-engine" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="22" r="9"></circle><circle cx="20" cy="22" r="3"></circle><circle cx="44" cy="22" r="9"></circle><circle cx="44" cy="22" r="3"></circle><circle cx="32" cy="44" r="9"></circle><circle cx="32" cy="44" r="3"></circle><path d="M6 58h52M20 10v-4M44 10v-4M32 32v-2"></path></g></symbol>
+<symbol id="i-tube" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 40V20a10 10 0 0 1 20 0v20z"></path><path d="M20 40h24v6H20z"></path><path d="M26 46v10M32 46v10M38 46v10M28 36V24M36 36V24"></path></g></symbol>
+<symbol id="i-transistor" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 36A16 16 0 0 1 48 36Z"></path><path d="M24 36v20M32 36v20M40 36v20"></path></g></symbol>
+<symbol id="i-chip" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect height="32" rx="2" width="32" x="16" y="16"></rect><path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"></path><circle cx="23" cy="23" r="1.5"></circle></g></symbol>
+<symbol id="i-cpu" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect height="36" rx="2" width="36" x="14" y="14"></rect><rect height="18" width="18" x="23" y="23"></rect><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8"></path></g></symbol>
+<symbol id="i-gui" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect height="40" rx="3" width="52" x="6" y="10"></rect><path d="M6 20h52"></path><path d="M28 28v16l4-4 4 8 3-1-4-8h6z"></path></g></symbol>
+<symbol id="i-ai" viewbox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20L32 12M14 20L32 32M14 20L32 52M14 46L32 12M14 46L32 32M14 46L32 52M32 12L50 26M32 32L50 26M32 52L50 26M32 12L50 42M32 32L50 42M32 52L50 42"></path><circle cx="14" cy="20" r="5"></circle><circle cx="14" cy="46" r="5"></circle><circle cx="32" cy="12" r="5"></circle><circle cx="32" cy="32" r="5"></circle><circle cx="32" cy="52" r="5"></circle><circle cx="50" cy="26" r="5"></circle><circle cx="50" cy="42" r="5"></circle></g></symbol>
+
+<symbol id="star" viewBox="0 0 60 60"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBD3E1"/><stop offset=".5" stop-color="#EFA0BE"/><stop offset="1" stop-color="#E38BAF"/></linearGradient></defs><path d="M30 3l7.200 17.300 18.700 1.500-14.300 12.200 4.400 18.200L30 42.200 14 52.200l4.400-18.200L4.100 21.800l18.700-1.500Z" fill="url(#sg)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M22 18l8-8" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="bow" viewBox="0 0 80 60"><g fill="#F7C9DA" stroke="#E59BB8" stroke-width="2" stroke-linejoin="round"><path d="M40 30C30 10 6 6 6 24c0 16 24 12 34 6Z"/><path d="M40 30C50 10 74 6 74 24c0 16-24 12-34 6Z"/><path d="M40 30c-6 8-8 20-12 28M40 30c6 8 8 20 12 28" fill="none"/><circle cx="40" cy="30" r="7" fill="#F3B4CB"/></g></symbol>
+<symbol id="seal" viewBox="0 0 64 64"><defs><radialGradient id="sl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FDE3EC"/><stop offset=".6" stop-color="#F4B6CE"/><stop offset="1" stop-color="#E99BB9"/></radialGradient></defs><path d="M32 3c5 0 7 4 11 5s8 0 10 4-1 8 1 12 7 6 6 11-6 6-8 10-1 9-6 11-8-1-12-1-8 3-12 1-3-8-6-11-8-5-8-10 4-7 6-11 0-8 2-12 7-5 11-5 7-4 11-4Z" fill="url(#sl)"/><g fill="#FBD3E1" stroke="#E599B7" stroke-width="1.5" stroke-linejoin="round"><path d="M32 32C27 22 15 20 15 29c0 8 12 6 17 3Z"/><path d="M32 32C37 22 49 20 49 29c0 8-12 6-17 3Z"/><circle cx="32" cy="32" r="4.500"/></g></symbol>
+<symbol id="gem" viewBox="0 0 60 60"><defs><radialGradient id="gm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EBDDFB"/><stop offset=".6" stop-color="#B998E0"/><stop offset="1" stop-color="#9373C7"/></radialGradient></defs><circle cx="30" cy="30" r="26" fill="url(#gm)" stroke="#fff" stroke-width="3"/><path d="M30 41c-8-6-11-9-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 7-11 13Z" fill="#fff" fill-opacity=".85"/><ellipse cx="20" cy="18" rx="6" ry="3.500" fill="#fff" fill-opacity=".6" transform="rotate(-35 20 18)"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+<div aria-hidden="true" class="progress"><i></i></div>
+<div class="page">
+<header class="site-header">
+<a aria-label="Analisis Aplikasi GoPay — ke atas" class="brand" href="#home"><svg class="seal" aria-hidden="true"><use href="#seal"/></svg><span>ANALISIS GOPAY</span></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Buka menu navigasi" class="nav-toggle" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<nav aria-label="Navigasi utama" class="nav" id="nav">
+<ul>
+<li><a data-nav="identitas" href="#identitas">Identitas Aplikasi</a></li>
+<li><a data-nav="pengguna" href="#pengguna">Pengguna</a></li>
+<li><a data-nav="persona" href="#persona">User Persona</a></li>
+<li><a data-nav="analisis" href="#analisis">Analisis Singkat</a></li>
+<li><a data-nav="screenshot" href="#screenshot">Screenshot</a></li>
+<li class="nav-back"><a href="../index.html">← Semua Tugas</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="hero" id="home">
+<div class="hero-copy">
+<span class="badge">★ IMK · Tugas 4 Individu</span>
+<h1 id="hero-title"><span class="s1">Analisis</span><span class="s2">Aplikasi</span><span class="s3">GoPay</span></h1>
+<p class="desc">Mengenal aplikasi dompet digital GoPay lewat sudut pandang pengguna: mulai dari identitas aplikasi, pengguna, dan user persona, hingga analisis singkat serta tangkapan layarnya.</p>
+<div class="cta"><a class="btn" href="#identitas">Mulai Membaca</a></div>
+</div>
+<figure class="console" aria-label="Logo GoPay">
+<div class="cbar"></div>
+<div class="bezel"><div class="lcd"><img src="assets/gopay-logo.webp" width="175" height="39" alt="Logo GoPay"></div></div>
+<span class="dpad" aria-hidden="true"></span>
+<span class="btn-y" aria-hidden="true">Y</span><span class="btn-x" aria-hidden="true">X</span>
+</figure>
+</section>
+
+<section aria-labelledby="identitas-title" class="sec pg-stripes" id="identitas">
+<div class="sec-head reveal"><span class="kicker">Bagian 1</span><h2 id="identitas-title">Identitas Aplikasi</h2></div>
+<article class="card lime solo reveal">
+<p class="idrow"><span class="idk">Nama aplikasi</span><strong class="idv">GoPay</strong></p>
+<p class="idk2">Fungsi utama aplikasi</p>
+<p>Sebagai aplikasi dompet digital (<em>e-wallet</em>) terpadu yang dirancang untuk memfasilitasi berbagai transaksi keuangan nontunai sehari-hari secara praktis dan aman. Fungsi utamanya mencakup layanan transfer bebas biaya ke seluruh bank hingga 100 kali per bulan serta ke sesama dompet digital, pembayaran menggunakan QRIS (termasuk QRIS <em>Cross Border</em> untuk transaksi luar negeri dan QRIS <em>Tap</em> untuk pembayaran transportasi umum), serta pembelian pulsa, paket data, dan pembayaran berbagai tagihan rutin (seperti token listrik PLN, PDAM, BPJS Kesehatan dan Ketenagakerjaan, pajak kendaraan, tiket bioskop, hingga layanan Gojek dan <em>e-commerce</em>).</p>
+<p>Selain itu, aplikasi ini menyediakan fitur patungan tagihan otomatis (<em>Split Bill</em>), tabungan digital (GoPay <em>Savings by Jago</em>), pencatatan pengeluaran otomatis (<em>Track Your Spending</em>), serta layanan pinjaman tunai dan <em>PayLater</em> yang berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).</p>
+<ul class="chips"><li>Transfer bebas biaya</li><li>QRIS</li><li>QRIS Cross Border</li><li>QRIS Tap</li><li>Pulsa &amp; paket data</li><li>Tagihan rutin</li><li>Split Bill</li><li>GoPay Savings by Jago</li><li>Track Your Spending</li><li>Pinjaman &amp; PayLater</li></ul>
+</article>
+</section>
+
+<section aria-labelledby="pengguna-title" class="sec pg-dots" id="pengguna">
+<div class="sec-head reveal"><span class="kicker">Bagian 2</span><h2 id="pengguna-title">Identifikasi Pengguna</h2></div>
+<article class="card peach solo reveal">
+<p>Pengguna utama aplikasi tersebut tentunya mahasiswa seperti saya. Kehadiran berbagai fitur di dalam GoPay sangat membantu, mulai dari pembayaran QRIS di kantin maupun tempat fotokopi, transfer gratis antarbank, fitur <em>Split Bill</em> untuk patungan kerja kelompok, hingga promo diskon pembelian pulsa, paket data, dan <em>cashback</em> GoPay <em>Coins</em>.</p>
+<ul class="chips"><li>QRIS di kantin &amp; fotokopi</li><li>Transfer gratis antarbank</li><li>Split Bill kerja kelompok</li><li>Diskon pulsa &amp; paket data</li><li>Cashback GoPay Coins</li></ul>
+</article>
+</section>
+
+<section aria-labelledby="persona-title" class="sec pg-sky" id="persona">
+<div class="sec-head reveal"><span class="kicker">Bagian 3</span><h2 id="persona-title">User Persona</h2><p class="lead">Satu persona sederhana: dari tujuan, ke kebutuhan, lalu kendala.</p></div>
+<article class="card mustard persona reveal">
+<span class="avatar" aria-hidden="true"><svg><use href="#i-person"/></svg></span>
+<div><h3>Dinda</h3><dl><div><dt>Umur</dt><dd>19 Tahun</dd></div><div><dt>Status / Pekerjaan</dt><dd>Mahasiswa</dd></div></dl></div>
+</article>
+<div class="flow3">
+<article class="card lime reveal"><span class="tag">1 · Tujuan Menggunakan Aplikasi</span><ul class="pts"><li>Melakukan transaksi pembayaran menggunakan QRIS untuk kebutuhan sehari-hari sekaligus mendapat <em>cashback</em> berupa GoPay <em>Coins</em></li><li>Melakukan pembayaran Uang Kuliah Tunggal (UKT) melalui transfer ke rekening bank kampus tanpa dikenakan biaya admin</li></ul></article>
+<span class="arr" aria-hidden="true"></span>
+<article class="card peach reveal"><span class="tag">2 · Kebutuhan Pengguna</span><ul class="pts"><li><em>User interface</em> aplikasi yang lebih sederhana agar fitur utama seperti QRIS, transfer, dan riwayat transaksi dapat diakses dengan cepat</li><li>Jaminan keamanan saldo agar merasa tenang saat bertransaksi dalam nominal besar seperti pembayaran UKT</li></ul></article>
+<span class="arr" aria-hidden="true"></span>
+<article class="card fern reveal"><span class="tag">3 · Kendala yang Dialami</span><ul class="pts"><li>Banyaknya pilihan fitur / layanan di dalam satu aplikasi membuat tampilan aplikasi terasa penuh, sehingga memerlukan waktu tambahan untuk mencari fitur tertentu</li><li>Notifikasi promo atau penawaran diskon yang cukup sering muncul terkadang mengalihkan fokus saat sedang melakukan aktivitas lain</li></ul></article>
+</div>
+</section>
+
+<section aria-labelledby="analisis-title" class="sec pg-pink" id="analisis">
+<div class="sec-head reveal"><span class="kicker">Bagian 4</span><h2 id="analisis-title">Analisis Singkat</h2><p class="lead">Alurnya: fitur yang dipakai, manfaatnya, lalu ide pengembangan.</p></div>
+<ol class="steps">
+<li class="reveal"><b>1</b><article class="card lime"><span class="tag">Fitur utama</span><h3>Fitur yang paling sering digunakan</h3><p>Fitur yang paling sering digunakan adalah pembayaran menggunakan QRIS untuk membayar kebutuhan harian secara praktis tanpa uang tunai, dan transfer gratis antarbank untuk mentransfer dana ke rekening bank tanpa biaya admin, terutama saat melakukan pembayaran Uang Kuliah Tunggal (UKT) ke rekening bank kampus.</p></article></li>
+<li class="reveal"><b>2</b><article class="card sky"><span class="tag">Manfaat</span><h3>Manfaat aplikasi bagi pengguna</h3><p>Kepraktisan bertransaksi dalam satu dompet digital (<em>All-in-One</em>), yang dapat melakukan transfer bank, pembayaran QRIS baik di dalam maupun luar negeri (<em>QRIS Cross Border</em>), isi ulang saldo melalui berbagai kanal seperti <em>virtual account</em> dan minimarket, hingga pembayaran tagihan rutin dalam satu aplikasi.</p><p>Kehadiran fasilitas bebas biaya transfer antarbank juga sangat membantu menghemat pengeluaran saat membayar UKT, ditambah adanya promo diskon pulsa maupun token listrik (<em>MURAAAH Deals</em>) serta <em>cashback</em> GoPay <em>Coins</em> untuk transaksi harian.</p></article></li>
+<li class="reveal"><b>3</b><article class="card mustard"><span class="tag">Pengembangan</span><h3>Fitur yang ingin ditambahkan</h3><p>Sebagai pengembang aplikasi, saya ingin menambahkan tiga fitur berikut.</p>
+<div class="ideas">
+<div class="idea"><i>A</i><h4>Mode tampilan sederhana</h4><p class="en">Customizable Home / Lite UI Mode</p><p>Memungkinkan untuk menyembunyikan menu yang jarang dipakai seperti pinjaman tunai atau <em>PayLater</em> guna mengurangi beban kognitif (<em>cognitive load</em>) dan membuat beranda lebih fokus pada tombol inti seperti QRIS dan Transfer.</p></div>
+<div class="idea"><i>B</i><h4>Batas anggaran otomatis</h4><p class="en">Smart Monthly Budget Limit</p><p>Pengembangan dari <em>Track Your Spending</em> agar dapat mengatur limit pengeluaran bulanan per kategori disertai notifikasi peringatan sebelum transaksi melebihi batas.</p></div>
+<div class="idea"><i>C</i><h4>Widget QRIS di layar kunci</h4><p class="en">Lock-Screen Quick QR Widget</p><p>Sangat membantu membuka pemindai atau menampilkan kode QR pembayaran hanya dengan satu ketukan saat sedang terburu-buru di kasir maupun transportasi umum.</p></div>
+</div></article></li>
+</ol>
+</section>
+
+<section aria-labelledby="screenshot-title" class="sec pg-folder" id="screenshot">
+<div class="sec-head reveal"><span class="kicker">Bagian 5</span><h2 id="screenshot-title">Screenshot Aplikasi</h2><p class="lead">Klik gambar untuk memperbesar.</p></div>
+<div class="shot">
+<figure class="photo reveal"><button type="button" class="zoom" data-zoom aria-haspopup="dialog"><img src="assets/gopay-beranda.jpg" width="720" height="1442" alt="Tampilan beranda aplikasi GoPay" loading="lazy"></button><figcaption><b>Gambar 1.</b> Tampilan beranda aplikasi <i>GoPay</i>.</figcaption></figure>
+</div>
+</section>
+<section class="cta-band reveal" aria-label="Tugas lainnya"><div><h2>Ada tugas lainnya</h2><p>Lihat daftar semua tugas yang sudah dikerjakan.</p></div><a class="btn" href="../index.html">Semua Tugas</a></section>
+</main>
+</div>
+<button aria-label="Kembali ke atas" class="totop" type="button">↑</button>
+<dialog aria-label="Pratinjau foto" id="lightbox">
+<div class="lb">
+<div class="lb-bar">
+<span aria-live="polite" class="lb-count"></span>
+<button aria-label="Tutup pratinjau" class="lb-close" type="button">✕ Tutup</button>
+</div>
+<figure><img alt="" src=""/><figcaption></figcaption></figure>
+<div class="lb-bar">
+<button aria-label="Foto sebelumnya" class="lb-prev" type="button">← Sebelumnya</button>
+<button aria-label="Foto berikutnya" class="lb-next" type="button">Berikutnya →</button>
+</div>
+</div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
