@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistem Bus Komputer — Tugas 7</title>
+<meta name="description" content="Tugas 5 individu ARSIKOM: konsep sistem bus dan faktor yang memengaruhi kinerjanya, dengan ilustrasi interaktif.">
+<meta name="theme-color" content="#A9DEE0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div aria-hidden="true" class="progress"><i></i></div>
+<header class="top">
+<a class="brand" href="#home" aria-label="Sistem Bus Komputer — ke atas">SISTEM BUS</a>
+<button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Buka menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<ul class="menu" id="menu">
+<li><a data-nav="konsep" href="#konsep">Konsep</a></li>
+<li><a data-nav="soal1" href="#soal1">Soal 1</a></li>
+<li><a data-nav="soal2" href="#soal2">Soal 2</a></li>
+<li><a data-nav="soal3" href="#soal3">Soal 3</a></li>
+<li><a data-nav="kesimpulan" href="#kesimpulan">Kesimpulan</a></li>
+<li><a data-nav="referensi" href="#referensi">Referensi</a></li>
+<li><a href="../index.html">← Semua Tugas</a></li>
+</ul>
+</header>
+<main id="main">
+<section id="home" aria-labelledby="hero-title">
+<div class="stage" role="img" aria-label="Ilustrasi kota mini: CPU, memori, dan perangkat I/O dihubungkan jalan raya">
+<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9DEE0"/><stop offset="1" stop-color="#E8F8F8"/></linearGradient></defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<g fill="#fff"><circle cx="150" cy="90" r="3"/><circle cx="330" cy="150" r="2.5"/><circle cx="520" cy="70" r="3"/><circle cx="760" cy="120" r="2.5"/><circle cx="980" cy="80" r="3"/><circle cx="1100" cy="160" r="2.5"/><circle cx="60" cy="190" r="2"/><circle cx="640" cy="40" r="2"/></g>
+<g class="sunset" transform="translate(-40 -16)">
+<g stroke="#FFD65A" stroke-width="5" stroke-linecap="round" fill="none"><path d="M952.8 95.0L933.8 84.0"/><path d="M967.6 77.4L953.4 60.6"/><path d="M987.4 66.0L979.9 45.3"/><path d="M1010.0 62.0L1010.0 40.0"/><path d="M1032.6 66.0L1040.1 45.3"/><path d="M1052.4 77.4L1066.6 60.6"/><path d="M1067.2 95.0L1086.2 84.0"/><path d="M1075.0 116.5L1096.7 112.7"/><path d="M1075.0 139.5L1096.7 143.3"/><path d="M1067.2 161.0L1086.2 172.0"/></g>
+<circle cx="1010" cy="128" r="52" fill="#FFD65A"/><circle cx="1010" cy="128" r="42" fill="#FFE066"/><circle cx="1010" cy="128" r="30" fill="#FFF1A6"/>
+<g fill="#BFE3E6"><circle cx="942" cy="182" r="28"/><circle cx="982" cy="160" r="38"/><circle cx="1026" cy="172" r="30"/><circle cx="1062" cy="186" r="22"/><rect x="912" y="176" width="172" height="36" rx="18"/></g>
+<g fill="#F4FBFB"><circle cx="942" cy="176" r="28"/><circle cx="982" cy="154" r="38"/><circle cx="1026" cy="166" r="30"/><circle cx="1062" cy="180" r="22"/><rect x="912" y="170" width="172" height="36" rx="18"/></g>
+</g>
+<path d="M0 360 Q200 290 400 350 T800 340 T1200 330 V470 H0Z" fill="#BFE6E7"/>
+<path d="M0 400 Q250 340 520 395 T1200 380 V470 H0Z" fill="#A8DADC"/>
+<g stroke="#fff" stroke-width="5">
+<g><rect x="90" y="190" width="270" height="290" rx="6" fill="#FFF1A6"/><rect x="130" y="240" width="60" height="60" rx="6" fill="#2F9AA0"/><rect x="250" y="240" width="60" height="60" rx="6" fill="#2F9AA0"/><rect x="130" y="330" width="60" height="60" rx="6" fill="#2F9AA0"/><rect x="250" y="330" width="60" height="60" rx="6" fill="#2F9AA0"/><circle cx="225" cy="160" r="38" fill="#fff"/></g>
+<g><rect x="450" y="250" width="290" height="230" rx="6" fill="#D8F0B8"/><rect x="490" y="290" width="210" height="26" rx="6" fill="#2F9AA0"/><rect x="490" y="334" width="210" height="26" rx="6" fill="#2F9AA0"/><rect x="490" y="378" width="210" height="26" rx="6" fill="#2F9AA0"/></g>
+<g><rect x="830" y="210" width="280" height="270" rx="6" fill="#F9CFE3"/><rect x="866" y="250" width="70" height="56" rx="6" fill="#2F9AA0"/><rect x="1004" y="250" width="70" height="56" rx="6" fill="#2F9AA0"/><rect x="866" y="340" width="70" height="56" rx="6" fill="#2F9AA0"/><rect x="1004" y="340" width="70" height="56" rx="6" fill="#2F9AA0"/></g>
+</g>
+<g stroke="#2F9AA0" stroke-width="5" fill="none" stroke-linecap="round"><path d="M225 160V110"/><path d="M225 160l16 10"/></g>
+<rect x="0" y="470" width="1200" height="90" fill="#3E6D75"/>
+<g stroke="#FFF1A6" stroke-width="5" stroke-dasharray="26 22"><path d="M0 500H1200"/><path d="M0 535H1200"/></g>
+<g class="cars" stroke="#fff" stroke-width="3"><rect class="c1" x="0" y="486" width="46" height="22" rx="6" fill="#FFF1A6"/><rect class="c2" x="0" y="522" width="46" height="22" rx="6" fill="#D8F0B8"/><rect class="c3" x="0" y="486" width="46" height="22" rx="6" fill="#F9CFE3"/><rect class="c4" x="0" y="522" width="46" height="22" rx="6" fill="#FFF1A6"/></g>
+</svg>
+</div>
+<div class="titlebar">
+<span class="badge">★ ARSIKOM · Tugas 5 Individu</span>
+<h1 id="hero-title">Sistem <b>Bus</b> Komputer</h1>
+<p class="desc">Bus adalah jalan raya di dalam komputer. Kenali cara kerjanya, lalu coba sendiri faktor-faktor yang membuat kinerjanya naik atau turun lewat kota mini yang bisa ditekan.</p>
+<a class="btn" href="#konsep">Mulai Membaca</a>
+</div>
+</section>
+
+<section class="band b-konsep" id="konsep" aria-labelledby="konsep-title">
+<div class="wrap split">
+<div class="sticky"><h2 id="konsep-title">Konsep Sistem Bus</h2><p class="lead">Pengantar sebelum menjawab tiga soal.</p></div>
+<div>
+<div class="prose">
+<p>Bus adalah jalur komunikasi bersama yang terdiri dari sekumpulan kabel dan menghubungkan beberapa bagian komputer, misalnya CPU, memori, dan perangkat input/output. Dibanding jalur khusus antar dua bagian, bus lebih serbaguna dan murah, tetapi bisa menjadi penghambat kecepatan karena dipakai bergantian.</p>
+<p>Bayangkan bus sebagai jalan raya di sebuah kota mini: CPU, memori, dan perangkat I/O adalah bangunannya, sedangkan data adalah kendaraan yang lalu-lalang. Jalannya sendiri dibagi menjadi tiga jenis jalur.</p>
+</div>
+<div class="rows">
+<article class="row"><div class="k k1">D</div><div class="t"><h3>Bus data</h3><p>Membawa data itu sendiri. Jumlah jalurnya disebut <b>lebar bus</b>, misalnya 8, 16, 32, atau 64 bit.</p></div></article>
+<article class="row"><div class="k k2">A</div><div class="t"><h3>Bus alamat</h3><p>Menunjuk lokasi tujuan, yaitu alamat di memori atau perangkat I/O yang akan dibaca atau ditulis.</p></div></article>
+<article class="row"><div class="k k3">K</div><div class="t"><h3>Bus kontrol</h3><p>Mengatur arah dan giliran: perintah baca atau tulis, permintaan interupsi, sinyal clock, dan reset.</p></div></article>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band b-soal" id="soal1" aria-labelledby="soal1-title">
+<div class="wrap">
+<div class="sh"><div><h2 id="soal1-title">Faktor Kinerja Bus</h2><p class="lead">Tekan bagian kota yang bersinar untuk mencoba sendiri.</p></div></div>
+<div class="lab">
+<div class="city" id="city">
+<div class="hud" aria-live="polite">
+<div><span>Bandwidth</span><b id="h-bw">0</b></div>
+<div><span>Lebar data</span><b id="h-bits">0</b></div>
+<div><span>Clock</span><b id="h-mhz">0</b></div>
+<div><span>Perangkat</span><b id="h-dev">0</b></div>
+</div>
+
+<div class="bld-row">
+<button type="button" class="bld cpu" data-f="clock" aria-pressed="false">
+<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="22" width="100" height="62" rx="5" fill="#FFF1A6" stroke="#fff" stroke-width="3"/><rect x="26" y="38" width="22" height="22" rx="3" fill="#2F9AA0"/><rect x="72" y="38" width="22" height="22" rx="3" fill="#2F9AA0"/><circle cx="60" cy="14" r="12" fill="#fff" stroke="#2F9AA0" stroke-width="3"/><path d="M60 14V7M60 14l5 3" stroke="#2F9AA0" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+<span class="bn">CPU</span><span class="bs">Tekan jam untuk clock</span>
+</button>
+<button type="button" class="bld mem" data-f="mem" aria-pressed="false"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="22" width="100" height="62" rx="5" fill="#D8F0B8" stroke="#fff" stroke-width="3"/><g fill="#2F9AA0"><rect x="22" y="36" width="76" height="8" rx="2"/><rect x="22" y="50" width="76" height="8" rx="2"/><rect x="22" y="64" width="76" height="8" rx="2"/></g></svg><span class="bn">Memori utama</span><span class="bs">Tekan untuk atur kecepatan</span></button>
+<button type="button" class="bld io" data-f="dev" aria-pressed="false">
+<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="22" width="100" height="62" rx="5" fill="#F9CFE3" stroke="#fff" stroke-width="3"/><g id="ioicons" fill="#2F9AA0"></g></svg>
+<span class="bn">Perangkat I/O</span><span class="bs">Tekan untuk atur jumlah</span>
+</button>
+</div>
+
+<div class="roads">
+<button type="button" class="road r-addr" data-f="addr" aria-pressed="false"><span class="rl">Bus alamat</span><span class="lanes" id="ln-addr"></span></button>
+<button type="button" class="road r-data" data-f="data" aria-pressed="false"><span class="rl">Bus data</span><span class="lanes" id="ln-data"></span></button>
+<div class="ctrlrow"><button type="button" class="road r-ctrl" data-f="ctrl" aria-pressed="false"><span class="rl">Bus kontrol</span><span class="lanes" id="ln-ctrl"></span></button>
+<button type="button" class="light" data-f="arb" aria-pressed="false" aria-label="Arbitrasi bus"><i class="l1"></i><i class="l2"></i><i class="l3"></i></button></div>
+<button type="button" class="road r-io" data-f="hier" aria-pressed="false"><span class="rl">Bus I/O terpisah</span><span class="lanes" id="ln-io"></span></button>
+</div>
+</div>
+
+<article class="panel" id="panel" aria-live="polite"></article>
+</div>
+<div class="more">
+<h3>Faktor lainnya yang ikut berpengaruh</h3>
+<div class="rows">
+<article class="row"><div class="k k1">T</div><div class="t"><h3>Tipe bus</h3><p>Jalur khusus (<i>dedicated</i>) memisahkan jalur alamat dan data sehingga lebih cepat. Jalur gabungan (<i>multiplexed</i>) menghemat kabel, tetapi lebih rumit dan lebih lambat.</p></div></article>
+<article class="row"><div class="k k2">W</div><div class="t"><h3>Pewaktuan (<i>timing</i>)</h3><p>Bus sinkron mengikuti satu clock bersama, sederhana tetapi kurang fleksibel. Bus asinkron mengikuti peristiwa sebelumnya sehingga perangkat lambat dan cepat bisa berbagi bus.</p></div></article>
+<article class="row"><div class="k k3">O</div><div class="t"><h3>Beban protokol</h3><p>Header, pengalamatan, dan <i>handshaking</i> memakan sebagian kapasitas bus, sehingga kecepatan nyata selalu lebih kecil dari kecepatan teoretis.</p></div></article>
+</div></div>
+</div>
+</section>
+
+<section class="band b-dma" id="soal2" aria-labelledby="soal2-title">
+<div class="wrap">
+<div class="sh"><div><h2 id="soal2-title">DMA Meningkatkan Kinerja Bus</h2><p class="lead">Bandingkan memindahkan data lewat CPU dengan lewat DMA, langkah demi langkah.</p></div></div>
+<div class="seg arch-tabs" id="dma-tabs" role="group" aria-label="Pilih cara transfer">
+<button type="button" data-m="cpu" aria-pressed="true">Tanpa DMA (lewat CPU)</button>
+<button type="button" data-m="dma" aria-pressed="false">Dengan DMA</button>
+</div>
+<div class="lab arch-lab">
+<div class="arch" id="dma">
+<div class="status"><div><span>CPU</span><b id="d-cpu">-</b></div><div><span>Interupsi ke CPU</span><b id="d-int">0</b></div></div>
+<div class="tier"><div class="nodes">
+<div class="nd c-cpu" data-n="cpu">CPU</div><div class="nd c-br" data-n="dmac" id="n-dmac">Pengendali DMA</div><div class="nd c-mem" data-n="mem">Memori utama</div></div>
+<div class="bar sys" data-n="bus">Bus sistem</div></div>
+<div class="tier"><div class="nodes"><div class="nd c-io" data-n="io">Perangkat I/O</div></div></div>
+</div>
+<article class="panel" id="dpanel" aria-live="polite"></article>
+</div>
+<div class="arch-actions"><button type="button" class="btn" id="d-next">Langkah berikutnya →</button> <button type="button" class="btn alt" id="d-reset">Ulangi</button></div>
+<div class="more">
+<h3>Mode transfer DMA</h3>
+<div class="seg" id="dma-mode" role="group" aria-label="Mode transfer DMA">
+<button type="button" data-v="burst" aria-pressed="true">Burst</button>
+<button type="button" data-v="steal" aria-pressed="false">Cycle stealing</button>
+<button type="button" data-v="trans" aria-pressed="false">Transparan</button></div>
+<p class="readout" id="mode-ro"></p>
+<p class="note">Satu hal yang perlu diperhatikan: karena DMA mengakses memori tanpa lewat CPU, isi memori bisa berbeda dari isi cache CPU. Karena itu cache perlu dikosongkan (<i>flush</i>) sebelum transfer keluar, dan ditandai tidak berlaku (<i>invalidate</i>) untuk transfer masuk.</p>
+</div>
+</div>
+</section>
+
+<section class="band b-arsi" id="soal3" aria-labelledby="soal3-title">
+<div class="wrap">
+<div class="sh"><div><h2 id="soal3-title">Arsitektur Bus Jamak</h2><p class="lead">Bandingkan dua susunan bus, lalu tekan setiap komponennya. Gambar mengikuti diagram pada slide materi.</p></div></div>
+<div class="seg arch-tabs" id="arch-tabs" role="group" aria-label="Pilih arsitektur">
+<button type="button" data-a="trad" aria-pressed="true">Bus jamak tradisional</button>
+<button type="button" data-a="hp" aria-pressed="false">Bus jamak kinerja tinggi</button>
+</div>
+<div class="lab arch-lab">
+<div class="arch" id="arch" aria-live="polite"></div>
+<article class="panel" id="apanel" aria-live="polite"></article>
+</div>
+<div class="arch-actions"><button type="button" class="btn" id="play">▶ Ikuti jalur data: perangkat I/O → memori</button></div>
+</div>
+</section>
+
+<section class="band b-kes" id="kesimpulan" aria-labelledby="kes-title">
+<div class="wrap"><h2 id="kes-title">Kesimpulan</h2>
+<div class="rows">
+<article class="row"><div class="k k1">1</div><div class="t"><h3>Faktor kinerja bus</h3><p>Kinerja bus dipengaruhi lebar bus (data dan alamat), kecepatan clock, tipe bus, pewaktuan, jumlah perangkat, arbitrasi, dan hierarki bus. Bandwidth teoretis adalah lebar bus dikali frekuensi, tetapi kecepatan nyatanya lebih kecil karena antrean, rebutan bus, dan beban protokol.</p></div></article>
+<article class="row"><div class="k k2">2</div><div class="t"><h3>Peran DMA</h3><p>Dengan DMA, CPU hanya memulai transfer dan menerima satu interupsi di akhir. Pengendali DMA memindahkan data langsung antara perangkat dan memori, sehingga CPU tidak terbebani untuk setiap kata dan data tidak perlu melewati bus dua kali.</p></div></article>
+<article class="row"><div class="k k3">3</div><div class="t"><h3>Arsitektur bus jamak</h3><p>Pada arsitektur tradisional, perangkat I/O dihubungkan lewat bus ekspansi. Pada arsitektur kinerja tinggi ditambahkan bus kecepatan tinggi lewat cache / bridge untuk perangkat yang menuntut kecepatan, sedangkan perangkat lambat tetap di bus ekspansi, sehingga perangkat lambat tidak menahan yang cepat.</p></div></article>
+</div>
+<p class="closing">Secara keseluruhan, bus yang dirancang baik adalah bus yang cukup lebar, cukup cepat, diatur dengan adil, dan dipisah menurut kebutuhan kecepatan perangkatnya.</p>
+</div></section>
+
+<section class="band b-ref" id="referensi" aria-labelledby="referensi-title">
+<div class="wrap"><h2 id="referensi-title">Referensi</h2>
+<ol class="refs">
+<li>Anggara, B. D. (2014, 6 Desember). <i>Sistem Bus</i>. Arsitektur dan Organisasi Komputer. <a href="https://anggaradian.wordpress.com/category/arsitektur-dan-organisasi-komputer/" rel="noopener">anggaradian.wordpress.com</a></li>
+<li>Acer Indonesia. <i>DMA (Direct Memory Access)</i>. <a href="https://www.acerid.com/berita-teknologi/dma-direct-memory-access" rel="noopener">acerid.com</a></li>
+<li>Chung Paladin. <i>Sistem I/O dan Interkoneksi Bus: Arsitektur, Mekanisme, dan Analisis Kinerja Modern</i>. Medium. <a href="https://medium.com/@chungpaladin34/sistem-i-o-dan-interkoneksi-bus-arsitektur-mekanisme-dan-analisis-kinerja-modern-b238e51efb86" rel="noopener">medium.com</a></li>
+<li>LAVX. <i>Direct Memory Access</i> (glosarium). <a href="https://news.lavx.hu/id/glossary/direct-memory-access" rel="noopener">news.lavx.hu</a></li>
+<li>Politeknik Elektronika Negeri Surabaya. <i>Modul Organisasi Komputer, Pertemuan 14: System Bus</i>. <a href="https://setia.lecturer.pens.ac.id/Modul/Orkom/P14.pdf" rel="noopener">setia.lecturer.pens.ac.id</a></li>
+<li>Telkom University. <i>Pertemuan 3: Bus</i> (2022). <a href="https://ocw-mirror.telkomuniversity.ac.id/wp-content/uploads/2024/06/Pert-03-Bus-2022-0915-END.pdf" rel="noopener">ocw-mirror.telkomuniversity.ac.id</a></li>
+<li>Universitas Pendidikan Ganesha. <i>Sistem Bus — Arsitektur Komputer</i>. Studocu (sebagian isi). <a href="https://www.studocu.id/id/document/universitas-pendidikan-ganesha/arsitektur-komputer/sistem-bus-arsitektur-komputer/47609589" rel="noopener">studocu.id</a></li>
+<li>Tang, J. <i>CMSC 411: Bus Interconnects</i> (L24). University of Maryland, Baltimore County. <a href="https://userpages.cs.umbc.edu/jtang/cs411.s24/lectures/L24BusInterconnects.pdf" rel="noopener">userpages.cs.umbc.edu</a></li>
+<li><i>Chapter 3: Elements of Bus Design</i> (bahan kuliah arsitektur dan organisasi komputer berdasarkan W. Stallings). <a href="https://spu.edu.sy/downloads/files/1559459829_Chap%203%20Elements%20of%20Bus%20Design.pdf" rel="noopener">spu.edu.sy</a></li>
+</ol></div>
+</section>
+</main>
+<section class="band b-cta" aria-label="Tugas lainnya"><div class="wrap cta-in"><div><h2>Ada tugas lainnya</h2><p>Lihat daftar semua tugas yang sudah dikerjakan.</p></div><a class="btn" href="../index.html">Semua Tugas</a></div></section>
+
+<button aria-label="Kembali ke atas" class="totop" type="button">↑</button>
+<script>
+(function(){
+var bar=document.querySelector('.progress i'),tt=document.querySelector('.totop'),links=[].slice.call(document.querySelectorAll('[data-nav]'));
+function on(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.setProperty('--p',m>0?(h.scrollTop/m).toFixed(4):0);tt.classList.toggle('show',h.scrollTop>600&&(m-h.scrollTop)>260);
+ var cur=null;links.forEach(function(a){var e=document.getElementById(a.dataset.nav);if(e&&e.getBoundingClientRect().top<=140)cur=a});
+ links.forEach(function(a){a.classList.toggle('active',a===cur)})}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+tt.addEventListener('click',function(){scrollTo({top:0})});
+var bg=document.querySelector('.burger'),mn=document.getElementById('menu');
+bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+})();
+</script>
+<script src="city.js"></script>
+<script src="arch.js"></script>
+<script src="dma.js"></script>
+</body>
+</html>
